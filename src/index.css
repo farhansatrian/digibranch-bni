@@ -1,0 +1,97 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  /* Official wondr by BNI Palette */
+  --color-wondr-orange: #FF8500;
+  --color-wondr-orange-hover: #E67600;
+  --color-wondr-turq: #3FD8D4;
+  --color-wondr-turq-hover: #2BC7C3;
+  --color-wondr-turq-soft: #EBFDFC;
+  --color-wondr-gray: #757575;
+
+  /* Official BNI Corporate Anchors */
+  --color-bni-orange: #F15A23;
+  --color-bni-teal: #005E6A;
+  --color-bni-teal-dark: #004650;
+
+  /* Clean Mobile App Neutrals */
+  --color-ink: #1C1C1E;
+  --color-canvas: #F7F8FA;
+  --color-border-soft: #E8ECEF;
+  --color-readonly-bg: #E9EEF0;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    color: #1C1C1E;
+    -webkit-tap-highlight-color: transparent;
+    scroll-behavior: smooth;
+  }
+  body {
+    background-color: #FFFFFF;
+    overscroll-behavior-y: none;
+  }
+  button,
+  a,
+  input,
+  select,
+  textarea {
+    touch-action: manipulation;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.pb-safe {
+  padding-bottom: max(1rem, env(safe-area-inset-bottom));
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #D0D7DE;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #9BA6B0;
+}
+
+@media print {
+  body * {
+    visibility: hidden;
+  }
+  .print-area,
+  .print-area * {
+    visibility: visible;
+  }
+  .print-area {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    box-shadow: none !important;
+    border: none !important;
+  }
+}

@@ -1,0 +1,6 @@
+# Exclude presentation PDFs/PNGs and local OS files from Vercel uploads
+*.pdf
+Alur-Nasabah-digi-branch-BNI-*.png
+.DS_Store
+node_modules
+dist
